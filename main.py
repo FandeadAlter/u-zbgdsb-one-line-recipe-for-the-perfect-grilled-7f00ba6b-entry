@@ -40,8 +40,9 @@ def main() -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
 
     entry_path = output_dir / "entry.txt"
-    # Write the exact text with no trailing newline.
-    entry_path.write_text(ENTRY_TEXT, encoding="utf-8")
+    # Write explicit UTF-8 bytes: exact text, no trailing newline, and
+    # no platform newline translation can alter the output.
+    entry_path.write_bytes(ENTRY_TEXT.encode("utf-8"))
     os.chmod(entry_path, 0o644)
 
 
